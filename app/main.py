@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.schemas.episode import EpisodeRequest, EpisodeResponse
+from app.services.episode_service import generate_episode
 
 app = FastAPI(
     title="StoryForge AI",
@@ -16,16 +17,5 @@ def health():
     return {"status": "ok"}
 
 @app.post("/episodes/generate", response_model=EpisodeResponse)
-def generate_episode(episode: EpisodeRequest):
-    #print(EpisodeRequest.model_json_schema())
-
-    return {
-        "title": "title",
-        "logline": "logline",
-        "outline": [
-            "outline_1",
-            "outline_2",
-            "outline_3",
-        ],
-        "script": "script"
-    }
+async def create_episode(episode: EpisodeRequest):
+    return await generate_episode(episode)
