@@ -1,24 +1,9 @@
-import os
-import asyncio
-
+from app.providers.gemini import generate_structured_content
 from app.schemas.episode import EpisodeRequest, EpisodeResponse, EpisodeOutline, EpisodeScript
-from dotenv import load_dotenv
-from google import genai
-from google.genai import errors
 
-load_dotenv()
+MODEL = "gemini-3.1-flash-lite"
 
-API_KEY = os.getenv("GEMINI_API_KEY")
-RETRIES = 3
-
-if API_KEY is None:
-    raise RuntimeError("GEMINI_API_KEY is not set")
-
-client = genai.Client(
-    api_key=API_KEY,
-)
-
-async def generate_outline(data:EpisodeRequest) -> EpisodeOutline:
+async def generate_outline(data: EpisodeRequest) -> EpisodeOutline:
     prompt = f"""
         You are a professional story planner for short animated episodes aimed at teenagers and young adults.
 
@@ -58,30 +43,9 @@ async def generate_outline(data:EpisodeRequest) -> EpisodeOutline:
            Include enough detail to clearly understand how one event leads to the next.
     """
 
-    delay = 2
+    outline = await generate_structured_content(prompt, EpisodeOutline, MODEL)
 
-    for attempt in range(RETRIES):
-        try:
-            response = await client.aio.models.generate_content(
-                model="gemini-3.1-flash-lite",
-                contents=prompt,
-                config={
-                    "response_mime_type": "application/json",
-                    "response_json_schema": EpisodeOutline.model_json_schema()
-                }
-            )
-
-            return EpisodeOutline.model_validate_json(response.text)
-
-        except errors.ServerError as error:
-            if error.code != 503:
-                raise
-
-            if attempt == RETRIES - 1:
-                raise
-
-            await asyncio.sleep(delay)
-            delay *= 2
+    return outline
 
 async def generate_episode(data: EpisodeRequest, outline: EpisodeOutline) -> EpisodeResponse:
     prompt = f"""
@@ -137,34 +101,11 @@ async def generate_episode(data: EpisodeRequest, outline: EpisodeOutline) -> Epi
         Do not return the title, logline, outline, analysis, comments, or explanations.
             """
 
-    delay = 2
+    episode_script = await generate_structured_content(prompt, EpisodeScript, MODEL)
 
-    for attempt in range(RETRIES):
-        try:
-            response = await client.aio.models.generate_content(
-                model="gemini-3.1-flash-lite",
-                contents=prompt,
-                config={
-                    "response_mime_type": "application/json",
-                    "response_json_schema": EpisodeScript.model_json_schema()
-                }
-            )
-
-            episode_script = EpisodeScript.model_validate_json(response.text)
-
-            return EpisodeResponse(
-                title=outline.title,
-                logline=outline.logline,
-                outline=outline.outline,
-                script=episode_script.script,
-            )
-
-        except errors.ServerError as error:
-            if error.code != 503:
-                raise
-
-            if attempt == RETRIES - 1:
-                raise
-
-            await asyncio.sleep(delay)
-            delay *= 2
+    return EpisodeResponse(
+        title=outline.title,
+        logline=outline.logline,
+        outline=outline.outline,
+        script=episode_script.script,
+    )

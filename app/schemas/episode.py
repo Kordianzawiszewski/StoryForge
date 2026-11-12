@@ -26,3 +26,4 @@ class EpisodeResponse(BaseModel):
     logline: str = Field(min_length=1)
     outline: list[Annotated[str, StringConstraints(min_length=1)]] = Field(min_length=1)
     script: str = Field(min_length=1)
+
