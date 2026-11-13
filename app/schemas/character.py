@@ -1,7 +1,5 @@
 from pydantic import BaseModel, Field, ConfigDict
 
-MODEL = "gemini-3.1-flash-lite"
-
 class Character(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 

@@ -5,6 +5,7 @@ from app.schemas.project import EpisodeProject
 from app.services.charcter_service import generate_character_bible
 from app.services.episode_service import generate_episode, generate_outline
 from app.services.scene_service import generate_scenes
+from app.services.world_service import generate_world_bible
 
 app = FastAPI(
     title="StoryForge AI",
@@ -29,8 +30,11 @@ async def create_episode(episode: EpisodeRequest):
 
     character_bible = await generate_character_bible(episode, generated_episode, scene_plan)
 
+    world_bible = await generate_world_bible(episode, generated_episode, scene_plan)
+
     return EpisodeProject(
         episode=generated_episode,
         scene_plan=scene_plan,
-        character_bible=character_bible
+        character_bible=character_bible,
+        world_bible=world_bible
     )

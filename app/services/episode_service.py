@@ -1,7 +1,6 @@
 from app.providers.gemini import generate_structured_content
 from app.schemas.episode import EpisodeRequest, EpisodeResponse, EpisodeOutline, EpisodeScript
-
-MODEL = "gemini-3.1-flash-lite"
+from app.config import GEMINI_MODEL
 
 async def generate_outline(data: EpisodeRequest) -> EpisodeOutline:
     prompt = f"""
@@ -43,7 +42,7 @@ async def generate_outline(data: EpisodeRequest) -> EpisodeOutline:
            Include enough detail to clearly understand how one event leads to the next.
     """
 
-    outline = await generate_structured_content(prompt, EpisodeOutline, MODEL)
+    outline = await generate_structured_content(prompt, EpisodeOutline, GEMINI_MODEL)
 
     return outline
 
@@ -101,7 +100,7 @@ async def generate_episode(data: EpisodeRequest, outline: EpisodeOutline) -> Epi
         Do not return the title, logline, outline, analysis, comments, or explanations.
             """
 
-    episode_script = await generate_structured_content(prompt, EpisodeScript, MODEL)
+    episode_script = await generate_structured_content(prompt, EpisodeScript, GEMINI_MODEL)
 
     return EpisodeResponse(
         title=outline.title,

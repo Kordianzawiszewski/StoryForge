@@ -2,8 +2,7 @@ from app.providers.gemini import generate_structured_content
 from app.schemas.character import CharacterBible
 from app.schemas.episode import EpisodeResponse, EpisodeRequest
 from app.schemas.scene import EpisodeScenePlan
-
-MODEL = "gemini-3.1-flash-lite"
+from app.config import GEMINI_MODEL
 
 async def generate_character_bible(data: EpisodeRequest, episode: EpisodeResponse, scene_plan: EpisodeScenePlan) -> CharacterBible:
     prompt = f"""
@@ -90,6 +89,6 @@ async def generate_character_bible(data: EpisodeRequest, episode: EpisodeRespons
     - Return only the structured output matching the required schema.
     """
 
-    characters = await generate_structured_content(prompt, CharacterBible, MODEL)
+    characters = await generate_structured_content(prompt, CharacterBible, GEMINI_MODEL)
 
     return characters

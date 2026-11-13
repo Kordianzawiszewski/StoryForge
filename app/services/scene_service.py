@@ -1,8 +1,7 @@
 from app.providers.gemini import generate_structured_content
 from app.schemas.episode import EpisodeResponse, EpisodeRequest
 from app.schemas.scene import EpisodeScenePlan
-
-MODEL = "gemini-3.1-flash-lite"
+from app.config import GEMINI_MODEL
 
 async def generate_scenes(data: EpisodeRequest, episode: EpisodeResponse) -> EpisodeScenePlan:
     prompt = f"""
@@ -75,6 +74,6 @@ async def generate_scenes(data: EpisodeRequest, episode: EpisodeResponse) -> Epi
     - Return only the structured output matching the required schema.
     """
 
-    scene_plan = await generate_structured_content(prompt, EpisodeScenePlan, MODEL)
+    scene_plan = await generate_structured_content(prompt, EpisodeScenePlan, GEMINI_MODEL)
 
     return scene_plan
