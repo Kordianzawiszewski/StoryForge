@@ -2,6 +2,7 @@ from fastapi import FastAPI
 
 from app.schemas.episode import EpisodeRequest
 from app.schemas.project import EpisodeProject
+from app.services.charcter_service import generate_character_bible
 from app.services.episode_service import generate_episode, generate_outline
 from app.services.scene_service import generate_scenes
 
@@ -24,9 +25,12 @@ async def create_episode(episode: EpisodeRequest):
 
     generated_episode = await generate_episode(episode, outline)
 
-    scene_plan = await generate_scenes(generated_episode)
+    scene_plan = await generate_scenes(episode, generated_episode)
+
+    character_bible = await generate_character_bible(episode, generated_episode, scene_plan)
 
     return EpisodeProject(
         episode=generated_episode,
-        scene_plan=scene_plan
+        scene_plan=scene_plan,
+        character_bible=character_bible
     )

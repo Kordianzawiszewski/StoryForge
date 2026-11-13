@@ -1,4 +1,5 @@
 from pydantic import BaseModel, ConfigDict, Field
+
 class Scene(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 

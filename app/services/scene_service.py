@@ -1,10 +1,10 @@
 from app.providers.gemini import generate_structured_content
-from app.schemas.episode import EpisodeResponse
+from app.schemas.episode import EpisodeResponse, EpisodeRequest
 from app.schemas.scene import EpisodeScenePlan
 
 MODEL = "gemini-3.1-flash-lite"
 
-async def generate_scenes(episode: EpisodeResponse) -> EpisodeScenePlan:
+async def generate_scenes(data: EpisodeRequest, episode: EpisodeResponse) -> EpisodeScenePlan:
     prompt = f"""
     You are a production scene planner for short animated episodes.
 
@@ -17,6 +17,7 @@ async def generate_scenes(episode: EpisodeResponse) -> EpisodeScenePlan:
     Title: {episode.title}
     Logline: {episode.logline}
     Outline: {episode.outline}
+    Output language: {data.language}
 
     Requirements:
     - Do not rewrite or change the story.
@@ -26,6 +27,8 @@ async def generate_scenes(episode: EpisodeResponse) -> EpisodeScenePlan:
     - Each scene should represent one coherent visual situation, location, or important change in action.
     - Do not create scenes that are unnecessarily short unless the screenplay clearly requires a separate scene.
     - Do not merge events that happen in clearly different locations or times.
+    - Write all textual fields in {data.language}.
+    - Character names and proper names should remain unchanged.
 
     For each scene provide:
 
