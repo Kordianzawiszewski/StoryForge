@@ -88,6 +88,6 @@ async def generate_world_bible(data: EpisodeRequest, episode: EpisodeResponse, s
     - Return only the structured output matching the required schema.
     """
 
-    locations = await generate_structured_content(prompt, WorldBible, GEMINI_MODEL)
+    world_bible = await generate_structured_content(prompt, WorldBible, GEMINI_MODEL)
 
-    return locations
+    return world_bible

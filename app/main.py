@@ -4,6 +4,7 @@ from app.schemas.episode import EpisodeRequest
 from app.schemas.project import EpisodeProject
 from app.services.charcter_service import generate_character_bible
 from app.services.episode_service import generate_episode, generate_outline
+from app.services.image_prompt_service import generate_image_plan
 from app.services.scene_service import generate_scenes
 from app.services.world_service import generate_world_bible
 
@@ -32,9 +33,12 @@ async def create_episode(episode: EpisodeRequest):
 
     world_bible = await generate_world_bible(episode, generated_episode, scene_plan)
 
+    image_plan = await generate_image_plan(generated_episode, scene_plan, character_bible, world_bible)
+
     return EpisodeProject(
         episode=generated_episode,
         scene_plan=scene_plan,
         character_bible=character_bible,
-        world_bible=world_bible
+        world_bible=world_bible,
+        image_plan=image_plan
     )

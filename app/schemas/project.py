@@ -2,6 +2,7 @@ from pydantic import BaseModel
 
 from app.schemas.character import CharacterBible
 from app.schemas.episode import EpisodeResponse
+from app.schemas.image import EpisodeImagePlan
 from app.schemas.scene import EpisodeScenePlan
 from app.schemas.world import WorldBible
 
@@ -11,3 +12,4 @@ class EpisodeProject(BaseModel):
     scene_plan: EpisodeScenePlan | None = None
     character_bible: CharacterBible | None = None
     world_bible: WorldBible | None = None
+    image_plan: EpisodeImagePlan | None = None
