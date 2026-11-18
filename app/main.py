@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.schemas.episode import EpisodeRequest
+from app.schemas.image_service import generate_episode_images
 from app.schemas.project import EpisodeProject
 from app.services.charcter_service import generate_character_bible
 from app.services.episode_service import generate_episode, generate_outline
@@ -22,7 +23,7 @@ def health():
     return {"status": "ok"}
 
 @app.post("/episodes/generate", response_model=EpisodeProject)
-async def create_episode(episode: EpisodeRequest):
+async def create_episode(episode: EpisodeRequest) -> EpisodeProject:
     outline = await generate_outline(episode)
 
     generated_episode = await generate_episode(episode, outline)
@@ -35,10 +36,13 @@ async def create_episode(episode: EpisodeRequest):
 
     image_plan = await generate_image_plan(generated_episode, scene_plan, character_bible, world_bible)
 
+    images = await generate_episode_images(image_plan)
+
     return EpisodeProject(
         episode=generated_episode,
         scene_plan=scene_plan,
         character_bible=character_bible,
         world_bible=world_bible,
-        image_plan=image_plan
+        image_plan=image_plan,
+        images=images
     )

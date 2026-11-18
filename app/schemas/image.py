@@ -14,3 +14,13 @@ class SceneImagePrompt(BaseModel):
 
 class EpisodeImagePlan(BaseModel):
     image_prompts: list[SceneImagePrompt] = Field(min_length=1)
+
+class GeneratedImage(BaseModel):
+    scene_number: int = Field(gt=0)
+    file_path: str = Field(min_length=1)
+    provider: str = Field(min_length=1)
+    prompt: str = Field(min_length=1)
+
+
+class EpisodeImages(BaseModel):
+    images: list[GeneratedImage] = Field(min_length=1)
