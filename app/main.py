@@ -8,6 +8,7 @@ from app.services.episode_service import generate_episode, generate_outline
 from app.services.image_prompt_service import generate_image_plan
 from app.services.reference_image_service import generate_character_reference_images
 from app.services.scene_service import generate_scenes
+from app.services.video_service import generate_episode_videos
 from app.services.world_service import generate_world_bible
 
 app = FastAPI(
@@ -41,6 +42,8 @@ async def create_episode(episode: EpisodeRequest) -> EpisodeProject:
 
     images = await generate_episode_images(image_plan, character_reference_images)
 
+    videos = await generate_episode_videos(scene_plan, images)
+
     return EpisodeProject(
         episode=generated_episode,
         scene_plan=scene_plan,
@@ -48,5 +51,6 @@ async def create_episode(episode: EpisodeRequest) -> EpisodeProject:
         world_bible=world_bible,
         character_reference_images=character_reference_images,
         image_plan=image_plan,
-        images=images
+        images=images,
+        videos=videos
     )

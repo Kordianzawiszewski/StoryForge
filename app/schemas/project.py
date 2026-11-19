@@ -5,6 +5,7 @@ from app.schemas.episode import EpisodeResponse
 from app.schemas.image import EpisodeImagePlan, EpisodeImages
 from app.schemas.reference_image import CharacterReferenceImages
 from app.schemas.scene import EpisodeScenePlan
+from app.schemas.video import EpisodeVideos
 from app.schemas.world import WorldBible
 
 
@@ -16,3 +17,4 @@ class EpisodeProject(BaseModel):
     character_reference_images: CharacterReferenceImages | None = None
     image_plan: EpisodeImagePlan | None = None
     images: EpisodeImages | None = None
+    videos: EpisodeVideos | None = None
