@@ -1,4 +1,4 @@
-from app.providers.gemini import generate_structured_content
+from app.providers.gemini.text import generate_structured_content
 from app.schemas.episode import EpisodeRequest, EpisodeResponse, EpisodeOutline, EpisodeScript
 from app.config import GEMINI_MODEL
 

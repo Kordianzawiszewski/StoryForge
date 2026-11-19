@@ -1,7 +1,8 @@
 from app.schemas.image import SceneImagePrompt, GeneratedImage
+from app.schemas.reference_image import CharacterReferenceImage
 
 
-async def generate_image_mock(image_prompt: SceneImagePrompt) -> GeneratedImage:
+async def generate_image_mock(image_prompt: SceneImagePrompt, reference_image_paths: list[str]) -> GeneratedImage:
     return GeneratedImage(
         scene_number=image_prompt.scene_number,
         file_path=f"generated_images/scene_{image_prompt.scene_number}.png",

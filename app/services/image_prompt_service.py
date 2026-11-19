@@ -1,4 +1,4 @@
-from app.providers.gemini import generate_structured_content
+from app.providers.gemini.text import generate_structured_content
 from app.schemas.character import CharacterBible
 from app.schemas.episode import EpisodeResponse
 from app.schemas.image import EpisodeImagePlan
