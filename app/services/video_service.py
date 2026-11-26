@@ -1,6 +1,7 @@
 import asyncio
+from pathlib import Path
 
-from app.config import VIDEO_PROVIDER
+from app.config import VIDEO_PROVIDER, SCENE_CLIP_DURATION_SECONDS
 from app.providers.gemini.video import generate_video_gemini
 from app.schemas.scene import EpisodeScenePlan
 from app.schemas.image import EpisodeImages
@@ -17,7 +18,7 @@ if provider is None:
     raise RuntimeError(f"Unknown video provider: {VIDEO_PROVIDER}")
 
 
-async def generate_episode_videos(scene_plan: EpisodeScenePlan, images: EpisodeImages) -> EpisodeVideos:
+async def generate_episode_videos(scene_plan: EpisodeScenePlan, images: EpisodeImages, episode_output_dir: Path) -> EpisodeVideos:
     generated_videos = []
 
     for scene in scene_plan.scenes:
@@ -34,7 +35,7 @@ async def generate_episode_videos(scene_plan: EpisodeScenePlan, images: EpisodeI
             )
 
         video_prompt = f"""
-        Generate this exact cinematic scene based on the provided starting image.
+       Generate a {SCENE_CLIP_DURATION_SECONDS}-second cinematic clip based on this scene.
 
         Scene number:
         {scene.number}
@@ -73,7 +74,8 @@ async def generate_episode_videos(scene_plan: EpisodeScenePlan, images: EpisodeI
             provider,
             scene.number,
             scene_image.file_path,
-            video_prompt
+            video_prompt,
+            episode_output_dir
         )
 
         generated_videos.append(video)

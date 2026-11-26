@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from app.config import IMAGE_PROVIDER
 from app.providers.gemini.image import generate_image_gemini
 from app.schemas.image import EpisodeImagePlan, EpisodeImages
@@ -14,7 +16,7 @@ provider = IMAGE_PROVIDERS.get(IMAGE_PROVIDER)
 if provider is None:
     raise RuntimeError(f"Unknown image provider: {IMAGE_PROVIDER}")
 
-async def generate_episode_images(image_plan: EpisodeImagePlan, character_reference_images: CharacterReferenceImages) -> EpisodeImages:
+async def generate_episode_images(image_plan: EpisodeImagePlan, character_reference_images: CharacterReferenceImages,  episode_output_dir: Path) -> EpisodeImages:
     generated_images = []
 
     for image_prompt in image_plan.image_prompts:
@@ -25,7 +27,7 @@ async def generate_episode_images(image_plan: EpisodeImagePlan, character_refere
                 if character_in_image_prompt == character_reference_image.character_name:
                     scene_reference_paths.append(character_reference_image.file_path)
 
-        image = await provider(image_prompt, scene_reference_paths)
+        image = await provider(image_prompt, scene_reference_paths, episode_output_dir)
         generated_images.append(image)
 
     return EpisodeImages(images=generated_images)

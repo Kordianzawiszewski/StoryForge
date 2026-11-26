@@ -23,10 +23,10 @@ if API_KEY is None:
 client = genai.Client(api_key=API_KEY)
 
 
-async def generate_image_gemini(image_prompt: SceneImagePrompt, reference_image_paths: list[str]) -> GeneratedImage:
+async def generate_image_gemini(image_prompt: SceneImagePrompt, reference_image_paths: list[str], episode_output_dir: Path) -> GeneratedImage:
     delay = 2
 
-    output_dir = Path("generated_images/scenes")
+    output_dir = episode_output_dir / "images" / "scenes"
     output_dir.mkdir(parents=True, exist_ok=True)
 
     file_path = output_dir / f"scene_{image_prompt.scene_number}.png"
@@ -88,10 +88,10 @@ async def generate_image_gemini(image_prompt: SceneImagePrompt, reference_image_
         f"Gemini did not return an image for scene {image_prompt.scene_number}"
     )
 
-async def generate_character_reference_image(character: Character) -> CharacterReferenceImage:
+async def generate_character_reference_image(character: Character, episode_output_dir: Path) -> CharacterReferenceImage:
     delay = 2
 
-    output_dir = Path("generated_images/characters")
+    output_dir = episode_output_dir / "images" / "characters"
     output_dir.mkdir(parents=True, exist_ok=True)
 
     safe_name = character.name.lower().replace(" ", "_")

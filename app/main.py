@@ -10,6 +10,7 @@ from app.services.reference_image_service import generate_character_reference_im
 from app.services.scene_service import generate_scenes
 from app.services.video_service import generate_episode_videos
 from app.services.world_service import generate_world_bible
+from utils.output_paths import create_episode_output_dir
 
 app = FastAPI(
     title="StoryForge AI",
@@ -26,6 +27,8 @@ def health():
 
 @app.post("/episodes/generate", response_model=EpisodeProject)
 async def create_episode(episode: EpisodeRequest) -> EpisodeProject:
+    episode_output_dir = create_episode_output_dir()
+
     outline = await generate_outline(episode)
 
     generated_episode = await generate_episode(episode, outline)
@@ -36,13 +39,13 @@ async def create_episode(episode: EpisodeRequest) -> EpisodeProject:
 
     world_bible = await generate_world_bible(episode, generated_episode, scene_plan)
 
-    character_reference_images = await generate_character_reference_images(character_bible)
+    character_reference_images = await generate_character_reference_images(character_bible, episode_output_dir)
 
     image_plan = await generate_image_plan(generated_episode, scene_plan, character_bible, world_bible)
 
-    images = await generate_episode_images(image_plan, character_reference_images)
+    images = await generate_episode_images(image_plan, character_reference_images, episode_output_dir)
 
-    videos = await generate_episode_videos(scene_plan, images)
+    videos = await generate_episode_videos(scene_plan, images, episode_output_dir)
 
     return EpisodeProject(
         episode=generated_episode,

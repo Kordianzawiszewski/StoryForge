@@ -8,8 +8,8 @@ from app.schemas.video import GeneratedVideo
 
 client = genai.Client(http_options={"api_version": "v1beta"})
 
-def generate_video_gemini(scene_number: int, image_path: str, prompt: str) -> GeneratedVideo:
-    output_dir = Path("generated_videos/scenes")
+def generate_video_gemini(scene_number: int, image_path: str, prompt: str, episode_output_dir: Path) -> GeneratedVideo:
+    output_dir = episode_output_dir / "videos" / "scenes"
     output_dir.mkdir(parents=True, exist_ok=True)
 
     file_path = output_dir / f"scene_{scene_number}.mp4"

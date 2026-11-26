@@ -4,3 +4,5 @@ GEMINI_MODEL_VIDEO = "gemini-omni-1.2-flash"
 
 IMAGE_PROVIDER = "gemini"
 VIDEO_PROVIDER = "gemini"
+
+SCENE_CLIP_DURATION_SECONDS = 6
