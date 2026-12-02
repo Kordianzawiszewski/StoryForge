@@ -80,6 +80,4 @@ async def generate_episode_videos(scene_plan: EpisodeScenePlan, images: EpisodeI
 
         generated_videos.append(video)
 
-        break
-
     return EpisodeVideos(videos=generated_videos)
